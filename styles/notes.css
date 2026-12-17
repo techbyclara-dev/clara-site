@@ -1,0 +1,107 @@
+.notes__toggle-bar {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border, #e0dbd3);
+}
+
+.notes__toggle-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted, #8c857a);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.notes__toggle-btn:hover {
+  color: var(--text, #2a2a2a);
+}
+
+.notes__toggle-btn--active {
+  color: var(--accent, #4a6fa5);
+  border-bottom-color: var(--accent, #4a6fa5);
+}
+
+.notes__toggle-btn:focus-visible {
+  outline: 2px solid var(--accent, #4a6fa5);
+  outline-offset: 2px;
+}
+
+.notes__view-container {
+  min-height: 120px;
+}
+
+.notes__view {
+  animation: notes-fade-in 0.2s ease;
+}
+
+@keyframes notes-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notes__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.notes__stat {
+  padding: 1rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e0dbd3);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.notes__stat-number {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent, #4a6fa5);
+  margin-bottom: 0.25rem;
+}
+
+.notes__stat-label {
+  font-size: 0.85rem;
+  color: var(--muted, #8c857a);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.notes__body {
+  font-size: 0.95rem;
+  color: var(--text, #2a2a2a);
+  line-height: 1.6;
+}
+
+.notes__replay-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e0dbd3);
+  border-radius: 6px;
+}
+
+.notes__replay-icon {
+  font-size: 1.5rem;
+}
+
+.notes__replay-text {
+  font-size: 0.95rem;
+  color: var(--muted, #8c857a);
+}
+
+@media (max-width: 480px) {
+  .notes__stats {
+    grid-template-columns: 1fr;
+  }
+}

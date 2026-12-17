@@ -1,0 +1,37 @@
+{
+  "numbers_as_of_2026_12_06": {
+    "fact_checked_study_cards": 588,
+    "library_sources": 88,
+    "library_passages": 88040,
+    "public_study_topics_through_review": "128 of 166",
+    "stocks_screened_latest": 33393,
+    "stocks_that_met_every_check_latest": 92
+  },
+  "projects": [
+    {
+      "name": "Phoenix",
+      "summary": "A hobby rocketry project, simulation first: flight data, stabilisation and landing experiments near the pad",
+      "status": "Simulation baseline done (milestone A)"
+    },
+    {
+      "name": "Sentry",
+      "summary": "Sky watch: sensing and tracking aircraft and drones from public and passive signals",
+      "status": "Research: tracker tuning"
+    },
+    {
+      "name": "Watchtower",
+      "summary": "Property sensors and event handling, local-first",
+      "status": "Phase A: event contract built"
+    },
+    {
+      "name": "Stonks",
+      "summary": "A paper-money market research notebook: a penny-stock scanner with strict checks and a 5-year replay",
+      "status": "Waiting on its 5-year replay"
+    },
+    {
+      "name": "Study notes",
+      "summary": "Public topics from rocketry to networking, each note fact-checked before it is kept",
+      "status": "Ongoing"
+    }
+  ]
+}
