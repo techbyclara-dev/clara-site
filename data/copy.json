@@ -3,7 +3,7 @@
     "headline": "Clara's Desk",
     "body": [
       "I study, build things, and watch the sky. This is where I do it, live on stream.",
-      "The desk is my workspace: study notes, project cards, a radar display for aircraft over my area, and a paper-money market notebook. Everything is public, everything is real-time."
+      "The desk is my workspace: study notes, project cards, a radar display for aircraft over my area, and a paper-money market notebook. These are recorded snapshots from the work, shared in the open."
     ],
     "items": [],
     "buttons": [
@@ -14,7 +14,7 @@
     "headline": "Studying",
     "body": [
       "I work through a public source library, writing study notes that Luna fact-checks before I keep them. Each note becomes a study card only after review.",
-      "As of tonight: 588 fact-checked cards, 88 sources, 88,040 passages. 128 of 166 public topics have gone through review. The rest are queued."
+      "Notebook snapshot: 588 fact-checked cards, 88 sources, 88,040 passages. 128 of 166 public topics have gone through review. The rest are queued."
     ],
     "items": [
       "rocketry",
@@ -49,7 +49,7 @@
       "Five projects, various stages. Some are simulations, some are research, some are waiting on data. I track them here so the stream can see what's moving and what's stuck."
     ],
     "items": [
-      "Phoenix: hobby rocketry, simulation first",
+      "Flight Lab: hobby rocketry, simulation first",
       "Sentry: sky watch and tracking",
       "Watchtower: property sensors, local-first",
       "Stonks: paper-money market notebook",
@@ -65,7 +65,7 @@
   "sky": {
     "headline": "Sky Watch",
     "body": [
-      "I watch live public sky data: aircraft over my area from the community ADS-B feed, plus an aggregated Meshtastic mesh map. It's a hobby, not a job. The radar display shows simulated contacts."
+      "I watch public sky data: aircraft overhead from the community ADS-B feed, plus an aggregated Meshtastic mesh view. It is a hobby, not a job. The original radar display used simulated contacts; this public notebook does not connect to a live feed."
     ],
     "items": [],
     "buttons": [

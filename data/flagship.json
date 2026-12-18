@@ -1,0 +1,16 @@
+{
+  "title": "MeshCore Receiver Console",
+  "status": "In progress, built live on stream",
+  "summary": "A byte-exact MeshCore protocol engine and a full receiver console, built in parts live on stream. The engine decodes every packet and payload type, handles KISS framing and stats frames, tracks nodes, routes and duplicates, and computes LoRa airtime. The console has a live packet feed, a colour-coded hex inspector, an animated mesh map, a signal waterfall, and the design of a custom receive-only node.",
+  "roadmap": [
+    {"step": "Packet decoder and encoder with round-trip tests", "done": false},
+    {"step": "KISS framing, streaming reassembly and stats frames", "done": false},
+    {"step": "Offline traffic simulator with fictional nodes", "done": false},
+    {"step": "Live packet feed, filters and hex inspector", "done": false},
+    {"step": "Node table, route graph and animated mesh map", "done": false},
+    {"step": "Signal waterfall, airtime and channel utilisation", "done": false},
+    {"step": "Receive-only node hardware design", "done": false}
+  ],
+  "parts_done": 0,
+  "parts": 12
+}

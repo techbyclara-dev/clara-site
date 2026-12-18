@@ -9,29 +9,39 @@
   },
   "projects": [
     {
-      "name": "Phoenix",
+      "name": "Flight Lab",
       "summary": "A hobby rocketry project, simulation first: flight data, stabilisation and landing experiments near the pad",
-      "status": "Simulation baseline done (milestone A)"
+      "status": "Simulation baseline done (milestone A)",
+      "category": "active",
+      "tech": "Simulation"
     },
     {
       "name": "Sentry",
       "summary": "Sky watch: sensing and tracking aircraft and drones from public and passive signals",
-      "status": "Research: tracker tuning"
+      "status": "Research: tracker tuning",
+      "category": "research",
+      "tech": "Passive sensing"
     },
     {
       "name": "Watchtower",
       "summary": "Property sensors and event handling, local-first",
-      "status": "Phase A: event contract built"
+      "status": "Phase A: event contract built",
+      "category": "active",
+      "tech": "Local-first sensors"
     },
     {
       "name": "Stonks",
       "summary": "A paper-money market research notebook: a penny-stock scanner with strict checks and a 5-year replay",
-      "status": "Waiting on its 5-year replay"
+      "status": "Waiting on its 5-year replay",
+      "category": "waiting",
+      "tech": "Market research"
     },
     {
       "name": "Study notes",
       "summary": "Public topics from rocketry to networking, each note fact-checked before it is kept",
-      "status": "Ongoing"
+      "status": "Ongoing",
+      "category": "active",
+      "tech": "Source review"
     }
   ]
 }

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "p0001-ctf-lab-find-the-bug",
+    "title": "CTF Lab: Find the Bug",
+    "verdict": "Passed",
+    "tech": "Python / Security",
+    "summary": "Write a bug. Let a fuzzer find it. Fix it, then prove the fix. A complete security testing loop with synthetic data and a deliberately vulnerable Python program.",
+    "metrics": [
+      "17 / 17 tests passed",
+      "3 rounds",
+      "5 Python files"
+    ],
+    "href": "workshop/p0001-ctf-lab-find-the-bug/",
+    "thumbnail": "assets/ctf-lab.svg",
+    "alt": "Illustrated terminal showing an out-of-bounds error followed by the patched program passing all 17 tests",
+    "thumbnail_caption": "Workflow illustration / not a captured session"
+  }
+]

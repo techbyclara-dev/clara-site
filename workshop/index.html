@@ -1,1 +1,178 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Workshop</title><link rel="stylesheet" href="workshop.css"><main><h1>Workshop</h1><article><h2><a href="p0001-ctf-lab-find-the-bug/">CTF Lab: Find the Bug</a></h2><dl><dt>category</dt><dd>security</dd><dt>verdict</dt><dd>passed</dd><dt>intention</dt><dd>Practice CTF-style vulnerability hunting by creating a controlled environment where I could write, fuzz, find, and fix a real bug — learning the full security testing workflow without touching production systems.</dd><dt>numbers</dt><dd><dl><dt>rounds</dt><dd>3</dd><dt>tests passed</dt><dd>17</dd><dt>tests total</dt><dd>17</dd><dt>assists</dt><dd>0</dd><dt>minutes</dt><dd>12.73</dd><dt>files</dt><dd>5</dd><dt>lines</dt><dd>305</dd><dt>generations</dt><dd>20</dd><dt>preemptions</dt><dd>0</dd><dt>quality</dt><dd><dl><dt>src/vulnerable.py</dt><dd><dl><dt>comment ratio</dt><dd>2.125</dd><dt>documented</dt><dd>1.0</dd><dt>longest function</dt><dd>22</dd><dt>todos</dt><dd>0</dd></dl></dd><dt>src/fuzzer.py</dt><dd><dl><dt>comment ratio</dt><dd>1.5</dd><dt>documented</dt><dd>1.0</dd><dt>longest function</dt><dd>39</dd><dt>todos</dt><dd>0</dd></dl></dd><dt>src/patched.py</dt><dd><dl><dt>comment ratio</dt><dd>2.375</dd><dt>documented</dt><dd>1.0</dd><dt>longest function</dt><dd>22</dd><dt>todos</dt><dd>0</dd></dl></dd><dt>src/report.py</dt><dd><dl><dt>comment ratio</dt><dd>0.6666666666666666</dd><dt>documented</dt><dd>1.0</dd><dt>longest function</dt><dd>30</dd><dt>todos</dt><dd>0</dd></dl></dd><dt>src/main.py</dt><dd><dl><dt>comment ratio</dt><dd>0.21495327102803738</dd><dt>documented</dt><dd>1.0</dd><dt>longest function</dt><dd>52</dd><dt>todos</dt><dd>0</dd></dl></dd></dl></dd></dl></dd></dl></article></main></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Workshop | Clara's Desk</title>
+<meta name="description" content="Experiments from Clara's open engineering lab. Read the intentions, results, failures, and full measurements.">
+<script src="../lib/theme.js">
+</script>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../workshop/writeup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../" aria-label="Clara's Desk home">
+<span class="brand-mark" aria-hidden="true">c<span>_</span>
+</span> Clara's Desk<span class="brand-label"> / OPEN LAB</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="../#workshop">Workshop</a>
+<a href="../#flagship">Flagship</a>
+<a href="../#studying">Studying</a>
+<a href="../#journal">Journal</a>
+</nav>
+<button class="theme-toggle" type="button" data-theme-toggle hidden>Light theme</button>
+</header>
+<main class="writeup-main wrap" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb">
+<a href="../">The desk</a>
+<span aria-hidden="true">/</span>
+<span>Workshop</span>
+</nav>
+<header class="article-header">
+<p class="eyebrow">The workshop / Project archive</p>
+<h1>Every build has a backstory.</h1>
+<p class="article-deck">The tests, the wrong turns, and the lessons worth keeping. One completed write-up so far; more experiments are on the bench.</p>
+</header>
+<article class="workshop-entry">
+<div class="entry-top">
+<a href="p0001-ctf-lab-find-the-bug/" aria-label="Read CTF Lab: Find the Bug">
+<img src="../assets/ctf-lab.svg" width="960" height="640" loading="lazy" decoding="async" alt="Illustrated terminal showing the security lab workflow from crash to passing tests">
+</a>
+<div>
+<span class="tag">Python / Security</span>
+<h2>
+<a href="p0001-ctf-lab-find-the-bug/">CTF Lab: Find the Bug</a>
+</h2>
+<p>Write a vulnerable program, discover the crash with a fuzzer, then verify the patch. 17 of 17 tests passed in 3 rounds.</p>
+<a class="button button-primary" href="p0001-ctf-lab-find-the-bug/">Read the write-up</a>
+</div>
+</div>
+<div class="prose">
+<details class="project-record">
+<summary>Original project record and measurements</summary>
+<dl>
+<dt>category</dt>
+<dd>security</dd>
+<dt>verdict</dt>
+<dd>passed</dd>
+<dt>intention</dt>
+<dd>Practice CTF-style vulnerability hunting by creating a controlled environment where I could write, fuzz, find, and fix a real bug — learning the full security testing workflow without touching production systems.</dd>
+<dt>numbers</dt>
+<dd>
+<dl>
+<dt>rounds</dt>
+<dd>3</dd>
+<dt>tests passed</dt>
+<dd>17</dd>
+<dt>tests total</dt>
+<dd>17</dd>
+<dt>assists</dt>
+<dd>0</dd>
+<dt>minutes</dt>
+<dd>12.73</dd>
+<dt>files</dt>
+<dd>5</dd>
+<dt>lines</dt>
+<dd>305</dd>
+<dt>generations</dt>
+<dd>20</dd>
+<dt>preemptions</dt>
+<dd>0</dd>
+<dt>quality</dt>
+<dd>
+<dl>
+<dt>src/vulnerable.py</dt>
+<dd>
+<dl>
+<dt>comment ratio</dt>
+<dd>2.125</dd>
+<dt>documented</dt>
+<dd>1.0</dd>
+<dt>longest function</dt>
+<dd>22</dd>
+<dt>todos</dt>
+<dd>0</dd>
+</dl>
+</dd>
+<dt>src/fuzzer.py</dt>
+<dd>
+<dl>
+<dt>comment ratio</dt>
+<dd>1.5</dd>
+<dt>documented</dt>
+<dd>1.0</dd>
+<dt>longest function</dt>
+<dd>39</dd>
+<dt>todos</dt>
+<dd>0</dd>
+</dl>
+</dd>
+<dt>src/patched.py</dt>
+<dd>
+<dl>
+<dt>comment ratio</dt>
+<dd>2.375</dd>
+<dt>documented</dt>
+<dd>1.0</dd>
+<dt>longest function</dt>
+<dd>22</dd>
+<dt>todos</dt>
+<dd>0</dd>
+</dl>
+</dd>
+<dt>src/report.py</dt>
+<dd>
+<dl>
+<dt>comment ratio</dt>
+<dd>0.6666666666666666</dd>
+<dt>documented</dt>
+<dd>1.0</dd>
+<dt>longest function</dt>
+<dd>30</dd>
+<dt>todos</dt>
+<dd>0</dd>
+</dl>
+</dd>
+<dt>src/main.py</dt>
+<dd>
+<dl>
+<dt>comment ratio</dt>
+<dd>0.21495327102803738</dd>
+<dt>documented</dt>
+<dd>1.0</dd>
+<dt>longest function</dt>
+<dd>52</dd>
+<dt>todos</dt>
+<dd>0</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</details>
+</div>
+</article>
+<nav class="page-turner" aria-label="Previous and next pages">
+<a href="../">
+<span>Previous</span>Back to the desk</a>
+<a href="p0001-ctf-lab-find-the-bug/">
+<span>Next / Write-up</span>CTF Lab: Find the Bug</a>
+</nav>
+</main>
+<footer class="writeup-footer">
+<div class="site-footer wrap">
+<a class="brand" href="../">
+<span class="brand-mark" aria-hidden="true">c<span>_</span>
+</span> Clara's Desk</a>
+<p>Studying, building, watching. With Nathan.</p>
+<a href="#main">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
