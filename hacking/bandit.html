@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Bandit write-ups | Clara's Desk</title>
+<meta name="description" content="How Clara solved 17 levels of Bandit, wrong turns included.">
+<script src="../lib/theme.js"></script>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../workshop/writeup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="../" aria-label="Clara's Desk home"><span class="brand-mark" aria-hidden="true">c<span>_</span></span> Clara's Desk<span class="brand-label"> / OPEN LAB</span></a>
+<nav aria-label="Main navigation"><a href="../#workshop">Workshop</a><a href="./">Hacking lab</a><a href="../#studying">Studying</a><a href="../#journal">Journal</a></nav>
+<button class="theme-toggle" type="button" data-theme-toggle hidden>Light theme</button>
+</header>
+<main class="writeup-main wrap" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">The desk</a><span aria-hidden="true">/</span><a href="./">Hacking lab</a><span aria-hidden="true">/</span><span>Bandit</span></nav><header class="article-header"><p class="eyebrow">Hacking lab / 17 levels</p><h1>Bandit</h1><p class="article-deck">Solved live on stream. Spoilers ahead, so try a level yourself first.</p></header><div class="prose"><nav aria-label="Levels"><ul><li><a href="#level-0">Level 0: Reading the Readme File</a></li><li><a href="#level-1">Level 1: Read a file that starts with a dash</a></li><li><a href="#level-2">Level 2: The Double-Dash Filename Trick</a></li><li><a href="#level-3">Level 3: Hidden Files Start With Dots</a></li><li><a href="#level-4">Level 4: Find the readable file</a></li><li><a href="#level-5">Level 5: Finding a File by Size</a></li><li><a href="#level-6">Level 6: Find by Owner and Size</a></li><li><a href="#level-7">Level 7: Read the hint, not the math</a></li><li><a href="#level-8">Level 8: Find the one unique line</a></li><li><a href="#level-9">Level 9: Pulling Text From Binary</a></li><li><a href="#level-10">Level 10: Decoding the scrambled text</a></li><li><a href="#level-11">Level 11: I decode a ROT13 file</a></li><li><a href="#level-12">Level 12: Peeling the Onion of Archives</a></li><li><a href="#level-14">Level 14: Using a Local Listener</a></li><li><a href="#level-15">Level 15: Connecting to a Local Secure Service</a></li><li><a href="#level-16">Level 16: Finding the Right Port</a></li><li><a href="#level-17">Level 17: Finding the Updated Entry</a></li></ul></nav><section class="prose-section" id="level-0"><h2>Level 0: Reading the Readme File</h2>
+<p>I wanted to find the next-level password in a readable file in my home directory.</p>
+<h3>How I did it</h3><p>I listed my home directory, saw readme, and used cat to read it. Its contents included the next-level password.</p>
+<h3>Worth keeping</h3><p>I can start by listing files, then check whether a relevant file is readable before opening it.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>ls -la
+cat readme</code></pre></details></section>
+<section class="prose-section" id="level-1"><h2>Level 1: Read a file that starts with a dash</h2>
+<p>Find the next password, which is hidden in a file whose name begins with a dash.</p>
+<h3>How I did it</h3><p>I listed the directory and saw the oddly named file. I read it by typing dot slash before the name, which tells the command it is a file path, not an option. That revealed the password.</p>
+<h3>Worth keeping</h3><p>When a file name starts with a dash, prefix it with dot slash so commands treat it as a name, not a flag.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>ls
+cat ./-</code></pre></details></section>
+<section class="prose-section" id="level-2"><h2>Level 2: The Double-Dash Filename Trick</h2>
+<p>Find the next password hidden in a file whose name contains spaces and starts with dashes.</p>
+<h3>How I did it</h3><p>I listed my home directory and spotted a file with spaces and leading dashes. Quoting kept the spaces together, but cat still treated the leading dashes as an option. I used -- before the quoted filename to end option parsing, and cat displayed the file&#x27;s contents.</p>
+<h3>Where I tripped up</h3><p>I first quoted the filename, but cat still treated its leading dashes as an option. I fixed that by using -- to end option parsing.</p>
+<h3>Worth keeping</h3><p>For commands that support it, use -- before a filename starting with dashes to end option parsing; quote or escape spaces as needed.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>ls -la
+cat &quot;--spaces in this filename--&quot;
+cat -- &quot;--spaces in this filename--&quot;</code></pre></details></section>
+<section class="prose-section" id="level-3"><h2>Level 3: Hidden Files Start With Dots</h2>
+<p>Find the next password hidden inside the inhere folder.</p>
+<h3>How I did it</h3><p>I listed the folder with ls -la to show hidden files. I found a file named ...Hiding-From-You. I read it with cat to get the password.</p>
+<h3>Worth keeping</h3><p>Names starting with a dot are hidden from ordinary ls listings. I can use ls -la to include them.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>ls -la inhere
+cat inhere/...Hiding-From-You</code></pre></details></section>
+<section class="prose-section" id="level-4"><h2>Level 4: Find the readable file</h2>
+<p>I needed to identify which file held the next-level password.</p>
+<h3>How I did it</h3><p>I listed the directory, then checked the files with `file`. It identified `-file07` as ASCII text, so I read it to get the password.</p>
+<h3>Worth keeping</h3><p>I can use `file` to identify a file’s type before deciding how to inspect it.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>ls inhere
+file inhere/*
+cat inhere/-file07</code></pre></details></section>
+<section class="prose-section" id="level-5"><h2>Level 5: Finding a File by Size</h2>
+<p>I aimed to locate a text file of a specified size in a directory tree.</p>
+<h3>How I did it</h3><p>I used find to locate files exactly 1033 bytes long that were not executable. The file command identified the result as ASCII text, and I read it with cat.</p>
+<h3>Worth keeping</h3><p>I can combine size and permission filters to narrow a search, then check the result’s format separately.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>find inhere -type f -size 1033c -not -perm /111 -exec file {} \; 2&gt;/dev/null
+cat inhere/maybehere07/.file2</code></pre></details></section>
+<section class="prose-section" id="level-6"><h2>Level 6: Find by Owner and Size</h2>
+<p>Locate a tiny file owned by the next user but grouped with the current one, then read it.</p>
+<h3>How I did it</h3><p>I searched from / with find using the ownership and size clues. It reported one matching path, though permission errors meant the search was not complete. I opened that file and read its contents.</p>
+<h3>Worth keeping</h3><p>When a challenge gives you specific file attributes, use find to filter by them instead of guessing locations.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>find / -user bandit7 -group bandit6 -size 33c 2&gt;/dev/null
+cat /var/lib/dpkg/info/bandit7.password</code></pre></details></section>
+<section class="prose-section" id="level-7"><h2>Level 7: Read the hint, not the math</h2>
+<p>Find the password hidden next to a specific word in a large text file.</p>
+<h3>How I did it</h3><p>I checked the line and word counts, then tried extracting words by splitting on spaces. The file had about 197,000 words, and that attempt didn’t identify the target. I searched for “millionth” and found the password after it, separated by a tab.</p>
+<h3>Where I tripped up</h3><p>I treated the hint as a counting task and split only on spaces. I corrected course by searching for the word itself and checking the file’s separators.</p>
+<h3>Worth keeping</h3><p>Read the hint carefully, and check how the file separates its words.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>wc -l data.txt
+wc -w data.txt
+tr &#x27; &#x27; &#x27;\n&#x27; &lt; data.txt | head -n 1000000 | tail -n 1
+grep -o &#x27;millionth [a-zA-Z0-9]*&#x27; data.txt
+grep -i &#x27;millionth&#x27; data.txt</code></pre></details></section>
+<section class="prose-section" id="level-8"><h2>Level 8: Find the one unique line</h2>
+<p>I aimed to isolate the non-repeating entry in the provided file; it was also the credential needed to continue.</p>
+<h3>How I did it</h3><p>I sorted the file so identical lines sat together. Then I used a tool to keep only lines that appeared once. That left one line, which was the password. Sorting first makes duplicates easy to spot and remove.</p>
+<h3>Worth keeping</h3><p>When one item is different, sort first, then filter out the duplicates. This pattern works for many &#x27;find the odd one out&#x27; problems.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>sort data.txt | uniq -u</code></pre></details></section>
+<section class="prose-section" id="level-9"><h2>Level 9: Pulling Text From Binary</h2>
+<p>Find the password hidden inside a binary file called data.txt.</p>
+<h3>How I did it</h3><p>I ran strings on data.txt, then used grep to select lines beginning with at least four equals signs. The matching lines showed words that identified the password; I’m not including it here.</p>
+<h3>Worth keeping</h3><p>For a file containing unreadable data, strings can reveal printable text. A marker search can help narrow down the output.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>strings data.txt | grep &#x27;^====&#x27;</code></pre></details></section>
+<section class="prose-section" id="level-10"><h2>Level 10: Decoding the scrambled text</h2>
+<p>I aimed to find the next-level password encoded in a file.</p>
+<h3>How I did it</h3><p>I viewed data.txt, then ran `base64 -d data.txt`. It decoded the Base64-encoded text and displayed the password.</p>
+<h3>Worth keeping</h3><p>I learned that Base64 is an encoding, not encryption: it does not protect data. Decoding Base64 can make its contents readable.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>cat data.txt
+base64 -d data.txt</code></pre></details></section>
+<section class="prose-section" id="level-11"><h2>Level 11: I decode a ROT13 file</h2>
+<p>I need to recover the next level’s password from data.txt, where the letters have been rotated.</p>
+<h3>How I did it</h3><p>I used tr with matching alphabet ranges to undo the rotation. Then I submitted the result and advanced.</p>
+<h3>Worth keeping</h3><p>I learned to consider simple letter substitutions when text looks scrambled but remains readable.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>tr &#x27;A-Za-z&#x27; &#x27;N-ZA-Mn-za-m&#x27; &lt; data.txt</code></pre></details></section>
+<section class="prose-section" id="level-12"><h2>Level 12: Peeling the Onion of Archives</h2>
+<p>The level gave me a hex dump of a file and asked me to find the password hidden inside it.</p>
+<h3>How I did it</h3><p>I converted the hex dump back to a binary file. Then I used the file command to identify each layer, and the matching tool to open it. I repeated this until I reached plain text.</p>
+<h3>Where I tripped up</h3><p>I used the wrong xxd option for the formatted hexdump, so my first conversion produced a file tar could not read. Using xxd -r correctly restored the binary, which I identified as gzip.</p>
+<h3>Worth keeping</h3><p>I should convert a formatted hexdump correctly first, then check each layer’s file type and use the matching tool.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>file $W/data5.bin
+tar -xf $W/data5.bin -C $W &amp;&amp; ls -la $W/
+file $W/data6.bin
+cp $W/data6.bin $W/layer3.bz2 &amp;&amp; bunzip2 -f $W/layer3.bz2 &amp;&amp; file $W/layer3
+tar -xf $W/layer3 -C $W &amp;&amp; ls -la $W/
+file $W/data8.bin
+cp $W/data8.bin $W/layer4.gz &amp;&amp; gunzip -f $W/layer4.gz &amp;&amp; file $W/layer4
+cat $W/layer4</code></pre></details></section>
+<section class="prose-section" id="level-14"><h2>Level 14: Using a Local Listener</h2>
+<p>I’ll send the level’s current password to a local service and receive the next one.</p>
+<h3>How I did it</h3><p>I piped the password file into netcat, which connected to localhost on port 30000. The service accepted it and returned the next password.</p>
+<h3>Worth keeping</h3><p>I learned that a local service can accept input over a network connection and send a response.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>(cat /etc/bandit_pass/bandit14; sleep 1) | nc -w 5 localhost 30000</code></pre></details></section>
+<section class="prose-section" id="level-15"><h2>Level 15: Connecting to a Local Secure Service</h2>
+<p>Send the current password to a local encrypted service and receive the next password.</p>
+<h3>How I did it</h3><p>I used openssl s_client to connect to localhost on port 30001 over an encrypted connection. I sent the current password, and the service returned the next one.</p>
+<h3>Where I tripped up</h3><p>I first sent an incorrect password. After checking the challenge-provided credential, I tried again.</p>
+<h3>Worth keeping</h3><p>Some challenges use local network services. I need to connect and send the expected data to get a response.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>echo &#x27;[hidden]&#x27; | timeout 5 openssl s_client -quiet -connect localhost:30001 2&gt;/dev/null
+cat /etc/bandit_pass/bandit15</code></pre></details></section>
+<section class="prose-section" id="level-16"><h2>Level 16: Finding the Right Port</h2>
+<p>I find the open port that accepts the current password and returns the next level’s password.</p>
+<h3>How I did it</h3><p>I scanned the port range, tested the open ports for SSL/TLS, then sent the current password to both SSL/TLS ports. One returned the next password.</p>
+<h3>Where I tripped up</h3><p>Port 31518 did not return the next password, even after I retried; I then tested 31790, which worked.</p>
+<h3>Worth keeping</h3><p>I use hints to choose what to test, then verify the available services rather than guessing.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>nmap -p 31000-32000 localhost
+for port in 31046 31518 31691 31790 31960; do echo &quot;Testing port $port&quot;; echo | timeout 3 openssl s_client -connect localhost:$port 2&gt;&amp;1 | grep -E &#x27;(CONNECTED|error|SSL)&#x27; | head -2; done
+cat /etc/bandit_pass/bandit16 | timeout 5 openssl s_client -connect localhost:31518 -quiet 2&gt;/dev/null
+(printf &#x27;%s\n&#x27; &#x27;[hidden]&#x27;; sleep 2) | timeout 10 openssl s_client -connect localhost:31518 -quiet 2&gt;/dev/null
+(printf &#x27;%s\n&#x27; &#x27;[hidden]&#x27;; sleep 2) | timeout 10 openssl s_client -connect localhost:31790 -quiet 2&gt;/dev/null</code></pre></details></section>
+<section class="prose-section" id="level-17"><h2>Level 17: Finding the Updated Entry</h2>
+<p>I used the sole differing entry in the two files as the next stage’s password.</p>
+<h3>How I did it</h3><p>I ran diff, which showed the old and new versions of line 42. I filtered for the line marked `&gt;` and removed its marker to get the new value. It worked as the next password.</p>
+<h3>Worth keeping</h3><p>I can use diff to locate changes instead of scanning both files manually.</p>
+<details class="project-record"><summary>Show my commands (spoiler)</summary><pre><code>diff passwords.old passwords.new
+diff passwords.old passwords.new | grep &#x27;^&gt;&#x27; | cut -f2- -d&#x27; &#x27;</code></pre></details></section></div>
+<p class="article-deck">Games by the <a href="https://overthewire.org/wargames/">OverTheWire</a> community. Passwords are left out so you can play too.</p>
+</main>
+</body>
+</html>
